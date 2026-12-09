@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Carlos Burgos — Autor</title>
+<meta name="description" content="Juan Carlos Burgos, autor de novelas corales en español, incluida 7:34 — cuyo 100% del recaudo se dona a la Cruz Roja Colombiana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#1c2229;
+    --ink-soft:#3c4650;
+    --paper:#e7e0cc;
+    --paper-dim:#dbd2b6;
+    --paper-panel:#f0ead9;
+    --line:#c9bd9c;
+    --slate:#3e5c6b;
+    --slate-soft:#5b7987;
+    --clay:#a34428;
+    --clay-soft:#c1613f;
+    --brass:#93691f;
+    --focus:#1c2229;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#e9e2cc;
+      --ink-soft:#b9b19a;
+      --paper:#14181d;
+      --paper-dim:#1a1f25;
+      --paper-panel:#1b222a;
+      --line:#3a4249;
+      --slate:#7fa3b3;
+      --slate-soft:#6a8b99;
+      --clay:#d97b57;
+      --clay-soft:#c1613f;
+      --brass:#d3a45c;
+      --focus:#e9e2cc;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#e9e2cc;
+    --ink-soft:#b9b19a;
+    --paper:#14181d;
+    --paper-dim:#1a1f25;
+    --paper-panel:#1b222a;
+    --line:#3a4249;
+    --slate:#7fa3b3;
+    --slate-soft:#6a8b99;
+    --clay:#d97b57;
+    --clay-soft:#c1613f;
+    --brass:#d3a45c;
+    --focus:#e9e2cc;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation:none !important; transition:none !important;} }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size:17px;
+    line-height:1.6;
+  }
+
+  .mono{
+    font-family:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing:0.02em;
+  }
+  .eyebrow{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--slate);
+    font-variant-numeric: tabular-nums;
+  }
+  h1,h2,h3,h4{
+    font-family:"Fraunces", Georgia, serif;
+    font-weight:600;
+    color:var(--ink);
+    text-wrap:balance;
+    margin:0;
+  }
+  a{color:inherit;}
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--focus);
+    outline-offset:3px;
+  }
+
+  /* ---------- shell / blueprint grid ---------- */
+  .sheet{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  .ruled{
+    border-top:1px solid var(--line);
+  }
+
+  header.titleblock{
+    position:sticky; top:0; z-index:20;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .titleblock-inner{
+    max-width:920px; margin:0 auto; padding:0 28px;
+    display:flex; align-items:center; justify-content:space-between;
+    height:56px;
+    gap:16px;
+  }
+  .wordmark{
+    font-family:"Fraunces", serif; font-weight:600; font-size:1.02rem;
+    white-space:nowrap;
+  }
+  .wordmark span{ color:var(--clay); }
+  nav.tb-links{
+    display:flex; gap:22px; flex-wrap:wrap;
+  }
+  nav.tb-links a{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;
+    text-decoration:none; color:var(--ink-soft);
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+  }
+  nav.tb-links a:hover{ color:var(--clay); border-bottom-color:var(--clay); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:76px 0 56px;
+    position:relative;
+  }
+  .hero-grid{
+    position:absolute; inset:0; z-index:-1;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 42px 42px;
+    opacity:0.28;
+    mask-image: linear-gradient(to bottom, black, transparent 92%);
+  }
+  .hero h1{
+    font-size:clamp(2.1rem, 5vw, 3.2rem);
+    line-height:1.08;
+    max-width:15ch;
+  }
+  .hero h1 em{ font-style:italic; color:var(--clay); font-weight:500; }
+  .hero p.lede{
+    max-width:56ch;
+    margin-top:22px;
+    font-size:1.08rem;
+    color:var(--ink-soft);
+  }
+  .hero-ctas{
+    margin-top:32px;
+    display:flex; gap:14px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase;
+    text-decoration:none;
+    padding:12px 20px;
+    border:1px solid var(--ink);
+    display:inline-flex; align-items:center; gap:8px;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ background:var(--clay); border-color:var(--clay); color:#fff; }
+  .btn-ghost{ background:transparent; color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--clay); color:var(--clay); }
+
+  /* ---------- featured plate (7:34) ---------- */
+  .featured{
+    margin:8px 0 64px;
+    border:1px solid var(--line);
+    background:var(--paper-panel);
+    display:grid;
+    grid-template-columns: 200px 1fr;
+    gap:0;
+  }
+  @media (max-width:640px){ .featured{ grid-template-columns:1fr; } }
+  .featured-plate{
+    background:var(--ink);
+    color:var(--paper);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:28px 16px;
+    gap:14px;
+    border-right:1px solid var(--line);
+  }
+  @media (max-width:640px){ .featured-plate{ border-right:none; border-bottom:1px solid var(--line); } }
+  .featured-plate svg{ width:64px; height:64px; stroke:var(--clay-soft); }
+  .featured-plate .cover{
+    width:120px; height:auto; aspect-ratio:2/3; object-fit:cover;
+    display:block; border:1px solid var(--paper); box-shadow:3px 3px 0 rgba(0,0,0,0.3);
+  }
+  .featured-plate .ftitle{
+    font-family:"Fraunces", serif; font-weight:700; font-size:1.5rem; text-align:center;
+  }
+  .featured-body{ padding:30px 32px; }
+  .featured-body p{ margin:14px 0 0; color:var(--ink-soft); max-width:60ch; }
+  .cruzroja{
+    color:var(--clay); font-weight:600; font-style:normal;
+  }
+  .meta-row{
+    margin-top:18px;
+    display:flex; flex-wrap:wrap; gap:10px 22px;
+    font-size:0.78rem;
+  }
+  .meta-row span{ color:var(--ink-soft); }
+  .meta-row b{ color:var(--ink); font-weight:600; }
+  .featured-ctas{ margin-top:22px; display:flex; gap:12px; flex-wrap:wrap; }
+
+  /* ---------- sections ---------- */
+  section.collection{
+    padding:52px 0;
+  }
+  .collection-head{
+    display:flex; justify-content:space-between; align-items:baseline; gap:20px; flex-wrap:wrap;
+    margin-bottom:8px;
+  }
+  .collection-head h2{ font-size:1.7rem; }
+  .collection-tag{
+    color:var(--slate);
+  }
+  .collection-intro{
+    max-width:62ch; color:var(--ink-soft); margin-top:10px;
+  }
+
+  .card-grid{
+    margin-top:28px;
+    display:grid; gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .card{
+    background:var(--paper);
+    padding:24px 26px;
+    display:grid;
+    grid-template-columns: 72px 1fr auto;
+    gap:20px;
+    align-items:start;
+  }
+  @media (max-width:640px){
+    .card{ grid-template-columns: 52px 1fr; }
+    .card .card-cta{ grid-column:1 / -1; margin-top:8px; }
+  }
+  .card-icon{
+    width:72px; height:auto; aspect-ratio:2/3;
+    display:block; overflow:hidden;
+    color:var(--icon, var(--slate));
+    border:1px solid var(--line);
+    box-shadow:3px 3px 0 var(--line);
+  }
+  @media (max-width:640px){ .card-icon{ width:52px; } }
+  .card-icon svg{ width:100%; height:100%; }
+  .card-icon img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .card-title{
+    display:block; font-size:1.14rem; margin-bottom:6px; font-family:"Fraunces", serif; font-weight:600;
+  }
+  .card-series{
+    display:block; color:var(--icon, var(--slate)); font-size:0.72rem; margin-bottom:6px;
+  }
+  .card-hook{ display:block; color:var(--ink-soft); font-size:0.96rem; max-width:56ch; }
+  .card-meta{
+    margin-top:10px; display:flex; flex-wrap:wrap; gap:6px 16px; font-size:0.72rem; color:var(--ink-soft);
+  }
+  .card-cta{
+    align-self:center;
+    white-space:nowrap;
+  }
+
+  .lang-cols{
+    display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:28px;
+  }
+  @media (max-width:720px){ .lang-cols{ grid-template-columns:1fr; } }
+  .lang-col{ background:var(--paper); padding:22px 24px; }
+  .lang-col > .col-label{ margin-bottom:14px; }
+  .lang-col .card{ padding:16px 0; grid-template-columns:56px 1fr; }
+  .lang-col .card-icon{ width:56px; }
+  .lang-col .card + .card{ border-top:1px dashed var(--line); }
+  .lang-col .card-cta{ margin-top:10px; grid-column:1/-1; }
+
+  /* ---------- bio ---------- */
+  .bio{
+    padding:56px 0 64px;
+    display:grid; grid-template-columns: 1fr 1.6fr; gap:40px;
+  }
+  @media (max-width:680px){ .bio{ grid-template-columns:1fr; } }
+  .bio h2{ font-size:1.6rem; }
+  .bio-body p{ color:var(--ink-soft); }
+  .bio-body p + p{ margin-top:14px; }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:28px 0 48px;
+  }
+  footer .sheet{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  }
+  footer p{ margin:0; font-size:0.8rem; color:var(--ink-soft); }
+  footer a.foot-link{ font-size:0.78rem; text-decoration:underline; text-underline-offset:3px; }
+  .social-row{ display:flex; gap:16px; }
+  .social-row a{ font-size:0.78rem; text-decoration:underline; text-underline-offset:3px; }
+</style>
+</head>
+<body>
+
+<header class="titleblock">
+  <div class="titleblock-inner">
+    <div class="wordmark">Juan Carlos <span>Burgos</span></div>
+    <nav class="tb-links">
+      <a href="#novelas">Novelas</a>
+      <a href="#relaciones">Relaciones</a>
+      <a href="#cloud">Cloud</a>
+      <a href="#autor">Autor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="sheet">
+      <p class="eyebrow">AUTOR · 13 TÍTULOS · CATÁLOGO KDP 2026</p>
+      <h1>Diseña sistemas que no pueden fallar.<br>Escribe sobre lo que sí falla.</h1>
+      <p class="lede">Juan Carlos Burgos es Arquitecto de Soluciones certificado en AWS, Microsoft Azure, Google Cloud y Alibaba Cloud. Con el mismo método —sin humo, sin atajos— escribe novelas corales, un ensayo secular sobre el amor adulto y la guía de certificaciones cloud más completa en español.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://www.amazon.com/-/e/B0H7XJPF9C" target="_blank" rel="noopener">Ver todos los libros en Amazon →</a>
+        <a class="btn btn-ghost" href="#destacado">Nuevo: 7:34</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="sheet" id="destacado">
+    <div class="featured">
+      <div class="featured-plate">
+        <img class="cover" src="https://m.media-amazon.com/images/I/71F7mdX95oL._SY400_.jpg" alt="Portada de 7:34: Doce vidas, un mismo instante">
+        <div class="ftitle">7:34</div>
+      </div>
+      <div class="featured-body">
+        <p class="eyebrow">NUEVO · 24 AGO 2026 · NOVELA CORAL</p>
+        <h2 style="margin-top:8px;">7:34: Doce vidas, un mismo instante</h2>
+        <p>Son las 7:34 de la mañana del 10 de agosto y, en un mismo instante, la tierra deja de sostener lo que llevaba siglos acumulando. En San José del Palmar, Cali, Quibdó, Pereira y Armenia, doce vidas que no se conocen quedan atrapadas en el mismo segundo — y la novela las sigue desde el temblor hasta un año después.</p>
+        <p><em class="cruzroja">El 100% del recaudo del autor se dona a la Cruz Roja Colombiana.</em> Escrita para acompañar el dolor de quienes lo vivieron, nunca para explotarlo.</p>
+        <div class="meta-row mono">
+          <span><b>311</b> páginas</span>
+          <span>ASIN <b>B0HGBJ7XR7</b></span>
+          <span>eBook <b>$9.99</b></span>
+          <span>Pasta blanda <b>$14.99</b></span>
+        </div>
+        <div class="featured-ctas">
+          <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HGBJ7XR7" target="_blank" rel="noopener">Leer en Kindle</a>
+          <a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HGBLXNTL" target="_blank" rel="noopener">Pasta blanda</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= NOVELAS ================= -->
+  <section class="collection ruled" id="novelas" style="--icon:var(--slate);">
+    <div class="sheet">
+      <div class="collection-head">
+        <h2>Novelas</h2>
+        <span class="mono collection-tag">01 · FICCIÓN LITERARIA</span>
+      </div>
+      <p class="collection-intro">Novelas corales: varias vidas que no se conocen, contadas en paralelo, sin moraleja ni aforismo. Empiezan aquí, con una historia sola, y se abren en dos trilogías — una en Colombia, otra en Madrid.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">
+            <img src="https://m.media-amazon.com/images/I/61Bjvqyvr5L._SY400_.jpg" alt="Portada de La niña del asiento de atrás" loading="lazy">
+          </div>
+          <div>
+            <span class="card-title">La niña del asiento de atrás</span>
+            <span class="card-hook">Una noche de octubre, en Bogotá, Marina Aguirre encuentra a una niña dormida en el asiento de atrás de su taxi. Nadie la reclama. Una novela sobre habitar el duelo sin ponerle nombre.</span>
+            <div class="card-meta mono">
+              <span>600 páginas</span><span>ASIN B0HFNJY9LG</span><span>eBook $4.99</span><span>18 ago 2026</span>
+            </div>
+          </div>
+          <div class="card-cta"><a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HFNJY9LG" target="_blank" rel="noopener">Ver en Amazon</a></div>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;">
+        <h3 style="font-size:1.15rem;">Saga Colombia <span class="mono" style="font-size:0.7rem; color:var(--slate); font-weight:400;">— siete novelas proyectadas, estas tres ya están aquí</span></h3>
+        <div class="card-grid" style="margin-top:16px;">
+          <div class="card">
+            <div class="card-icon"><img src="https://m.media-amazon.com/images/I/71PiB83IvwL._SY400_.jpg" alt="Portada de El río de todos los ríos" loading="lazy"></div>
+            <div>
+              <span class="card-series mono">LIBRO I</span>
+              <span class="card-title">El río de todos los ríos</span>
+              <span class="card-hook">Veinticuatro voces cruzan Colombia sin saberlo, entre Bogotá, Cartagena, Manizales y el exterior. Ninguno mira el río entero — cada uno mira el pedazo que le toca.</span>
+              <div class="card-meta mono"><span>520 páginas</span><span>ASIN B0HFLW4RS7</span><span>eBook ~$4.99</span></div>
+            </div>
+            <div class="card-cta"><a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HFLW4RS7" target="_blank" rel="noopener">Ver en Amazon</a></div>
+          </div>
+          <div class="card">
+            <div class="card-icon"><img src="https://m.media-amazon.com/images/I/71WTA8RxGZL._SY400_.jpg" alt="Portada de La corriente de retorno" loading="lazy"></div>
+            <div>
+              <span class="card-series mono">LIBRO II</span>
+              <span class="card-title">La corriente de retorno</span>
+              <span class="card-hook">La corriente sigue: las mismas voces, un poco más adelante, un poco más expuestas.</span>
+              <div class="card-meta mono"><span>ASIN B0HFLQBLKJ</span><span>eBook ~$4.99</span></div>
+            </div>
+            <div class="card-cta"><a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HFLQBLKJ" target="_blank" rel="noopener">Ver en Amazon</a></div>
+          </div>
+          <div class="card">
+            <div class="card-icon"><img src="https://m.media-amazon.com/images/I/71D2OBzQH4L._SY400_.jpg" alt="Portada de La desembocadura" loading="lazy"></div>
+            <div>
+              <span class="card-series mono">LIBRO III · FINAL</span>
+              <span class="card-title">La desembocadura</span>
+              <span class="card-hook">El cierre de la primera entrega de Saga Colombia: el río llega a donde tenía que llegar.</span>
+              <div class="card-meta mono"><span>ASIN B0HFLT4SCV</span><span>eBook ~$4.99</span></div>
+            </div>
+            <div class="card-cta"><a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HFLT4SCV" target="_blank" rel="noopener">Ver en Amazon</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:44px;">
+        <h3 style="font-size:1.15rem;">Meridiano Cero <span class="mono" style="font-size:0.7rem; color:var(--slate); font-weight:400;">— Madrid, enero de 2027, edición bilingüe</span></h3>
+        <p class="collection-intro" style="margin-top:6px;">Veintiuna personas, veinte ciudades, cuatro meses. Sin lecciones, sin moraleja — solo hechos, gestos y precios reales de 2027. Publicada en español (Meridiano Cero) e inglés (Greenwich Meridian).</p>
+        <div class="lang-cols">
+          <div class="lang-col">
+            <span class="eyebrow col-label">ESPAÑOL · MERIDIANO CERO</span>
+            <div class="card">
+              <div class="card-icon"><img src="https://m.media-amazon.com/images/I/71o00YzGK3L._SY400_.jpg" alt="Portada de Cuando el metro abre a las seis" loading="lazy"></div>
+              <div>
+                <span class="card-title" style="font-size:1rem;">I · Cuando el metro abre a las seis</span>
+                <span class="card-hook" style="font-size:0.9rem;">El metro de Madrid abre a las seis. Un billete de cinco euros con una raya azul pasa de mano en mano.</span>
+              </div>
+              <div class="card-cta"><a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HFLS5HDG" target="_blank" rel="noopener">Amazon</a></div>
+            </div>
+            <div class="card">
+              <div class="card-icon"><img src="https://m.media-amazon.com/images/I/719d44JrpFL._SY400_.jpg" alt="Portada de La línea de la marea" loading="lazy"></div>
+              <div>
+                <span class="card-title" style="font-size:1rem;">II · La línea de la marea</span>
+                <span class="card-hook" style="font-size:0.9rem;">Las mismas veintiuna vidas, un poco más adentro del año.</span>
+              </div>
+              <div class="card-cta"><a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HFLPYY8R" target="_blank" rel="noopener">Amazon</a></div>
+            </div>
+            <div class="card">
+              <div class="card-icon"><img src="https://m.media-amazon.com/images/I/71Q6CBH7G6L._SY400_.jpg" alt="Portada de El litoral que no se acaba" loading="lazy"></div>
+              <div>
+                <span class="card-title" style="font-size:1rem;">III · El litoral que no se acaba · final</span>
+                <span class="card-hook" style="font-size:0.9rem;">El cierre de la trilogía: cuatro meses después, nadie explica nada.</span>
+              </div>
+              <div class="card-cta"><a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HFLK7PSX" target="_blank" rel="noopener">Amazon</a></div>
+            </div>
+          </div>
+          <div class="lang-col">
+            <span class="eyebrow col-label">ENGLISH · GREENWICH MERIDIAN</span>
+            <div class="card">
+              <div class="card-icon"><img src="https://m.media-amazon.com/images/I/71%2BUaC3qeVL._SY400_.jpg" alt="Cover of The Six O'Clock Overground" loading="lazy"></div>
+              <div>
+                <span class="card-title" style="font-size:1rem;">Book One · The Six O'Clock Overground</span>
+                <span class="card-hook" style="font-size:0.9rem;">The Madrid metro opens at six. A five-euro note with a blue stripe changes hands.</span>
+              </div>
+              <div class="card-cta"><a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HFLTJVXW" target="_blank" rel="noopener">Amazon</a></div>
+            </div>
+            <div class="card">
+              <div class="card-icon"><img src="https://m.media-amazon.com/images/I/71%2B%2BQcjp%2BqL._SY400_.jpg" alt="Cover of The Tideline" loading="lazy"></div>
+              <div>
+                <span class="card-title" style="font-size:1rem;">Book Two · The Tideline</span>
+                <span class="card-hook" style="font-size:0.9rem;">The same twenty-one lives, a little further into the year.</span>
+              </div>
+              <div class="card-cta"><a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HFLN5PP3" target="_blank" rel="noopener">Amazon</a></div>
+            </div>
+            <div class="card">
+              <div class="card-icon"><img src="https://m.media-amazon.com/images/I/71%2BWQEQDCSL._SY400_.jpg" alt="Cover of The Meridian That Won't Close" loading="lazy"></div>
+              <div>
+                <span class="card-title" style="font-size:1rem;">Book Three · The Meridian That Won't Close</span>
+                <span class="card-hook" style="font-size:0.9rem;">The trilogy's close — final.</span>
+              </div>
+              <div class="card-cta"><a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HFMBF9LT" target="_blank" rel="noopener">Amazon</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RELACIONES ================= -->
+  <section class="collection ruled" id="relaciones" style="--icon:var(--brass);">
+    <div class="sheet">
+      <div class="collection-head">
+        <h2>Relaciones</h2>
+        <span class="mono collection-tag">02 · ENSAYO / AUTOAYUDA</span>
+      </div>
+      <p class="collection-intro">El mismo rigor de un arquitecto de sistemas aplicado a la pregunta que ningún diagrama resuelve: por qué quienes resolvemos problemas complejos seguimos fallando en algo tan básico como amar bien. Sin vocabulario espiritual de mercado.</p>
+
+      <div class="lang-cols" style="margin-top:28px;">
+        <div class="lang-col">
+          <span class="eyebrow col-label">ESPAÑOL</span>
+          <div class="card">
+            <div class="card-icon">
+              <img src="https://m.media-amazon.com/images/I/61RTD6bmg0L._SY400_.jpg" alt="Portada de El Amor No Es Lo Que Sientes" loading="lazy">
+            </div>
+            <div>
+              <span class="card-title" style="font-size:1.05rem;">El Amor No Es Lo Que Sientes</span>
+              <span class="card-hook">El amor no es lo que sientes: es lo que haces el día siguiente a dejar de sentirlo. Cinco verbos —comprender, valorar, aceptar, respetar, agradecer— y una pareja recurrente que ancla cada idea en una cocina concreta.</span>
+              <div class="card-meta mono"><span>286 páginas</span><span>ASIN B0H766DCP3</span><span>eBook $4.99</span><span>+ pasta blanda</span></div>
+            </div>
+            <div class="card-cta"><a class="btn btn-ghost" href="https://www.amazon.com/dp/B0H766DCP3" target="_blank" rel="noopener">Ver en Amazon</a></div>
+          </div>
+        </div>
+        <div class="lang-col">
+          <span class="eyebrow col-label">ENGLISH</span>
+          <div class="card">
+            <div class="card-icon">
+              <img src="https://m.media-amazon.com/images/I/61UC%2B-LPLjL._SY400_.jpg" alt="Cover of Love Is Not What You Feel" loading="lazy">
+            </div>
+            <div>
+              <span class="card-title" style="font-size:1.05rem;">Love Is Not What You Feel</span>
+              <span class="card-hook">The English edition of the same secular, unsentimental case for adult love as five verbs, not a feeling.</span>
+              <div class="card-meta mono"><span>ASIN B0H778LD2W</span><span>eBook ~$4.99</span></div>
+            </div>
+            <div class="card-cta"><a class="btn btn-ghost" href="https://www.amazon.com/dp/B0H778LD2W" target="_blank" rel="noopener">Ver en Amazon</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOUD ================= -->
+  <section class="collection ruled" id="cloud" style="--icon:var(--slate);">
+    <div class="sheet">
+      <div class="collection-head">
+        <h2>Cloud</h2>
+        <span class="mono collection-tag">03 · GUÍA TÉCNICA</span>
+      </div>
+      <p class="collection-intro">Para el lector que no busca una novela: una sola guía pedagógica para preparar cuatro certificaciones cloud fundacionales a la vez, con paridad estricta entre proveedores.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">
+            <img src="https://m.media-amazon.com/images/I/61hjgbh1cOL._SY400_.jpg" alt="Portada de La Nube Sin Marca" loading="lazy">
+          </div>
+          <div>
+            <span class="card-title">La Nube Sin Marca</span>
+            <span class="card-hook">Un libro, cuatro nubes, cuatro certificaciones: AZ-900, AWS CCP, Google Cloud Digital Leader y Alibaba ACA — con una Piedra Rosetta de 220+ equivalencias entre proveedores, 33 capítulos y más de 920 preguntas originales.</span>
+            <div class="card-meta mono">
+              <span>1276 páginas</span><span>ASIN B0H2RG3H1S</span><span>eBook $9.99</span><span>3 ago 2026</span>
+            </div>
+          </div>
+          <div class="card-cta"><a class="btn btn-ghost" href="https://www.amazon.com/dp/B0H2RG3H1S" target="_blank" rel="noopener">Ver en Amazon</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AUTOR ================= -->
+  <section class="bio ruled" id="autor">
+    <div class="sheet" style="display:contents;">
+      <div>
+        <p class="eyebrow">SOBRE EL AUTOR</p>
+        <h2 style="margin-top:10px;">Juan Carlos Burgos</h2>
+      </div>
+      <div class="bio-body">
+        <p>Juan Carlos Burgos es Arquitecto de Soluciones certificado en AWS, y también en Microsoft Azure, Google Cloud Platform y Alibaba Cloud. Años diseñando sistemas que no pueden fallar lo llevaron a una pregunta que no cabe en ningún diagrama: ¿por qué quienes resolvemos problemas complejos seguimos fallando en algo tan básico como amar bien?</p>
+        <p>Esa pregunta lo llevó a estudiar, por cuenta propia, el cruce entre psicología y filosofía, sin fórmulas de autoayuda ni vocabulario espiritual de mercado. De ahí nace <em>El Amor No Es Lo Que Sientes</em>, su primer libro. Escribe como diseña sistemas: sin humo, sin atajos, buscando lo que realmente sostiene una relación —o una historia— cuando la chispa ya no alcanza.</p>
+        <div style="margin-top:22px;">
+          <a class="btn btn-primary" href="https://www.amazon.com/-/e/B0H7XJPF9C" target="_blank" rel="noopener">Seguir al autor en Amazon →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="sheet">
+    <p>13 títulos · Actualizado el 27 de agosto de 2026</p>
+    <nav class="social-row mono">
+      <a class="foot-link" href="https://www.amazon.com/-/e/B0H7XJPF9C" target="_blank" rel="noopener">Amazon</a>
+      <a class="foot-link" href="https://www.instagram.com/juancarlosburgos.autor/" target="_blank" rel="noopener">Instagram</a>
+      <a class="foot-link" href="https://www.tiktok.com/@juancarlosburgos.autor" target="_blank" rel="noopener">TikTok</a>
+      <a class="foot-link" href="https://www.facebook.com/1154263161112249" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
