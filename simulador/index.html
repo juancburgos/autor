@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador Emocional — Juan Carlos Burgos</title>
+<meta name="description" content="Simulador Emocional de Juan Carlos Burgos. Entrenamiento en Aceptología.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    background: #fbfbfd;
+    color: #1d1d1f;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 72px 24px 56px;
+    max-width: 860px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .autor {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #6e6e73;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: clamp(44px, 8vw, 76px);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .subtitulo {
+    margin-top: 20px;
+    font-size: clamp(19px, 3vw, 25px);
+    line-height: 1.35;
+    color: #6e6e73;
+    max-width: 620px;
+  }
+  .botones {
+    margin-top: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 520px;
+  }
+  .boton {
+    display: block;
+    padding: 20px 32px;
+    border-radius: 980px;
+    font-size: 19px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .boton:active { transform: scale(.98); }
+  .boton-primario { background: #0071e3; color: #fff; }
+  .boton-primario:hover { background: #0077ed; }
+  .boton-secundario { background: #e8e8ed; color: #1d1d1f; }
+  .boton-secundario:hover { background: #dcdce1; }
+  footer {
+    text-align: center;
+    padding: 28px 24px 36px;
+    font-size: 13px;
+    color: #86868b;
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="autor">Juan Carlos Burgos</p>
+  <h1>Simulador Emocional</h1>
+  <p class="subtitulo">Entrenamiento en Aceptología. Un espacio creado por Juan Carlos Burgos para entrenar tu respuesta emocional.</p>
+  <div class="botones">
+    <a class="boton boton-primario" href="https://simulador-emocional-six.vercel.app">Entrar al simulador</a>
+    <a class="boton boton-secundario" href="https://www.juancarlosburgosautor.com/">Ver los libros de Juan Carlos Burgos</a>
+  </div>
+</main>
+<footer>Juan Carlos Burgos</footer>
+</body>
+</html>
